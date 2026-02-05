@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시작하기 - 프로틴 음료 비교</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .welcome-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .welcome-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+        .welcome-title {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .welcome-text {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .step-container {
+            text-align: left;
+            margin: 40px 0;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        .step-number {
+            background: #4CAF50;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+        .step-content h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .step-content p {
+            margin: 0;
+            color: #666;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
+        }
+        .cta-button:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        .or-divider {
+            margin: 30px 0;
+            color: #999;
+            font-size: 1.1rem;
+        }
+        .secondary-button {
+            display: inline-block;
+            background: white;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .secondary-button:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .info-box strong {
+            color: #2E7D32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-container">
+            <div class="welcome-icon">🏋️‍♂️</div>
+            <h1 class="welcome-title">프로틴 음료 비교 플랫폼에<br>오신 것을 환영합니다!</h1>
+            <p class="welcome-text">
+                80개 이상의 실제 프로틴 음료 제품 데이터로<br>
+                나에게 맞는 최적의 프로틴을 찾아보세요
+            </p>
+            
+            <div class="step-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>📦 데이터 임포트</h3>
+                        <p>아래 버튼을 클릭하여 실제 제품 데이터를 로드합니다. (1-2분 소요)</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>🔍 제품 탐색</h3>
+                        <p>단백질, 당, 칼로리, 가격 등 다양한 필터로 원하는 제품을 찾습니다.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>⚖️ 제품 비교</h3>
+                        <p>최대 5개 제품을 선택하여 영양 성분을 한눈에 비교합니다.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <strong>💡 포함된 정보:</strong>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>영양 성분: 단백질, 당, 칼로리, 탄수화물, 지방</li>
+                    <li>제품 특성: 대체당 종류, 단백질 종류, BCAA 함유 여부</li>
+                    <li>브랜드: 더단백, 테이크핏, 셀렉스, 하이뮨, 뉴케어 등 30+ 브랜드</li>
+                    <li>다양한 맛: 초콜릿, 바닐라, 딸기, 커피, 미숫가루 등</li>
+                </ul>
+            </div>
+            
+            <a href="import.html" class="cta-button">
+                🚀 데이터 임포트 시작하기
+            </a>
+            
+            <p class="or-divider">또는</p>
+            
+            <a href="index.html" class="secondary-button">
+                데이터 없이 둘러보기
+            </a>
+            
+            <p style="margin-top: 30px; color: #999; font-size: 0.9rem;">
+                * 데이터 임포트는 최초 1회만 진행하면 됩니다.<br>
+                이후에는 바로 메인 페이지로 이동하세요.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

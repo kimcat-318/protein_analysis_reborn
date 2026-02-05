@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로틴 음료 비교 - 영양 성분으로 최적의 제품 찾기</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-dumbbell"></i> 프로틴 음료 비교</h1>
+            <p class="subtitle">영양 성분으로 나에게 맞는 최적의 프로틴을 찾아보세요</p>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="container">
+        <!-- 검색 및 필터 섹션 -->
+        <section class="filter-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="제품명 또는 브랜드로 검색...">
+            </div>
+
+            <div class="filters">
+                <h3><i class="fas fa-filter"></i> 필터 옵션</h3>
+                
+                <div class="filter-grid">
+                    <!-- 단백질 함량 -->
+                    <div class="filter-item">
+                        <label for="proteinRange">단백질 (g)</label>
+                        <div class="range-container">
+                            <input type="range" id="proteinMin" min="0" max="30" value="0" step="1">
+                            <input type="range" id="proteinMax" min="0" max="30" value="30" step="1">
+                        </div>
+                        <div class="range-values">
+                            <span id="proteinMinValue">0g</span> - <span id="proteinMaxValue">30g</span>
+                        </div>
+                    </div>
+
+                    <!-- 당 함량 -->
+                    <div class="filter-item">
+                        <label for="sugarRange">당 (g)</label>
+                        <div class="range-container">
+                            <input type="range" id="sugarMin" min="0" max="20" value="0" step="1">
+                            <input type="range" id="sugarMax" min="0" max="20" value="20" step="1">
+                        </div>
+                        <div class="range-values">
+                            <span id="sugarMinValue">0g</span> - <span id="sugarMaxValue">20g</span>
+                        </div>
+                    </div>
+
+                    <!-- 칼로리 -->
+                    <div class="filter-item">
+                        <label for="caloriesRange">칼로리 (kcal)</label>
+                        <div class="range-container">
+                            <input type="range" id="caloriesMin" min="0" max="200" value="0" step="10">
+                            <input type="range" id="caloriesMax" min="0" max="200" value="200" step="10">
+                        </div>
+                        <div class="range-values">
+                            <span id="caloriesMinValue">0</span> - <span id="caloriesMaxValue">200</span>
+                        </div>
+                    </div>
+
+                    <!-- 가격 -->
+                    <div class="filter-item">
+                        <label for="priceRange">가격 (원)</label>
+                        <div class="range-container">
+                            <input type="range" id="priceMin" min="0" max="4000" value="0" step="100">
+                            <input type="range" id="priceMax" min="0" max="4000" value="4000" step="100">
+                        </div>
+                        <div class="range-values">
+                            <span id="priceMinValue">0</span> - <span id="priceMaxValue">4000</span>
+                        </div>
+                    </div>
+
+                    <!-- 대체당 종류 -->
+                    <div class="filter-item full-width">
+                        <label>대체당 종류</label>
+                        <div class="checkbox-group" id="sweetenerFilter">
+                            <label><input type="checkbox" value="없음"> 없음 (천연당)</label>
+                            <label><input type="checkbox" value="스테비아"> 스테비아</label>
+                            <label><input type="checkbox" value="에리스리톨"> 에리스리톨</label>
+                            <label><input type="checkbox" value="수크랄로스"> 수크랄로스</label>
+                            <label><input type="checkbox" value="알룰로스"> 알룰로스</label>
+                        </div>
+                    </div>
+
+                    <!-- 단백질 종류 -->
+                    <div class="filter-item full-width">
+                        <label>단백질 종류</label>
+                        <div class="checkbox-group" id="proteinTypeFilter">
+                            <label><input type="checkbox" value="유청단백질"> 유청 (Whey)</label>
+                            <label><input type="checkbox" value="대두단백질"> 대두</label>
+                            <label><input type="checkbox" value="완두콩단백질"> 완두콩</label>
+                        </div>
+                    </div>
+
+                    <!-- 제품 특성 -->
+                    <div class="filter-item full-width">
+                        <label>제품 특성</label>
+                        <div class="checkbox-group" id="featuresFilter">
+                            <label><input type="checkbox" value="무설탕"> 무설탕</label>
+                            <label><input type="checkbox" value="저칼로리"> 저칼로리</label>
+                            <label><input type="checkbox" value="고단백"> 고단백</label>
+                            <label><input type="checkbox" value="비건"> 비건</label>
+                            <label><input type="checkbox" value="락토프리"> 락토프리</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button id="applyFilters" class="btn btn-primary">
+                        <i class="fas fa-check"></i> 필터 적용
+                    </button>
+                    <button id="resetFilters" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> 초기화
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 정렬 및 통계 -->
+        <section class="sort-section">
+            <div class="stats">
+                <span id="productCount">0개의 제품</span>
+            </div>
+            <div class="sort-options">
+                <label for="sortBy">정렬:</label>
+                <select id="sortBy">
+                    <option value="protein-desc">단백질 높은순</option>
+                    <option value="protein-asc">단백질 낮은순</option>
+                    <option value="sugar-asc">당 낮은순</option>
+                    <option value="sugar-desc">당 높은순</option>
+                    <option value="calories-asc">칼로리 낮은순</option>
+                    <option value="calories-desc">칼로리 높은순</option>
+                    <option value="price-asc">가격 낮은순</option>
+                    <option value="price-desc">가격 높은순</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 제품 목록 -->
+        <section class="products-section">
+            <div id="productsList" class="products-grid">
+                <!-- 제품 카드가 여기에 동적으로 생성됩니다 -->
+            </div>
+            <div id="loadingState" class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i> 로딩 중...
+            </div>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <p>검색 결과가 없습니다.</p>
+            </div>
+        </section>
+
+        <!-- 비교 모드 바 -->
+        <div id="compareBar" class="compare-bar" style="display: none;">
+            <div class="compare-bar-content">
+                <div class="compare-info">
+                    <i class="fas fa-balance-scale"></i>
+                    <span id="compareCount">0</span>개 제품 선택됨
+                </div>
+                <button id="compareBtn" class="btn btn-compare">
+                    <i class="fas fa-chart-bar"></i> 비교하기
+                </button>
+                <button id="clearCompare" class="btn btn-clear">
+                    <i class="fas fa-times"></i> 초기화
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 비교 모달 -->
+    <div id="compareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-balance-scale"></i> 제품 비교</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="compareModalBody">
+                <!-- 비교 테이블이 여기에 동적으로 생성됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

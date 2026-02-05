@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 임포트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        #status {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .warning { color: #ff9800; }
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+        }
+        .stats {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .stats p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔄 데이터 임포트</h1>
+    <div id="status">데이터 로딩 중...</div>
+    
+    <script>
+// 브랜드 추출
+function extractBrand(title) {
+    if (!title) return '미분류';
+    const brands = ['가꾸기', '그린비아', '꼬박꼬밥', '뉴케어', '닥터유', '더단백', 'tft', '고단백', '잇더핏', '랩노쉬', '렛잇핏', '마이밀', '메디웰', '밀잇', '베지밀', '본아페티', '셀렉스', '솔브앤고', '수핏', '싱컴바인', '아몬드브리즈', '얌프로틴', '얼티브', '연세두유', '연세', '오늘부터', '오트몬드', '요플레', '테이크핏', '하이뮨', '허쉬'];
+    for (const brand of brands) {
+        if (title.includes(brand)) return brand;
+    }
+    return title.split(' ')[0];
+}
+
+// 대체당 추출
+function extractSweetener(sugarInfo) {
+    if (!sugarInfo) return '없음';
+    const sweeteners = [];
+    if (sugarInfo.includes('스테비아')) sweeteners.push('스테비아');
+    if (sugarInfo.includes('에리스리톨')) sweeteners.push('에리스리톨');
+    if (sugarInfo.includes('수크랄로스')) sweeteners.push('수크랄로스');
+    if (sugarInfo.includes('알룰로')) sweeteners.push('알룰로스');
+    if (sugarInfo.includes('아세설팜') || sugarInfo.includes('아세셀팜')) sweeteners.push('아세설팜K');
+    return sweeteners.length > 0 ? sweeteners.join(', ') : '없음';
+}
+
+// 맛 추출
+function extractFlavor(title) {
+    if (!title) return '오리지널';
+    const flavors = {'초코':'초콜릿','초콜릿':'초콜릿','다크초코':'다크초콜릿','바닐라':'바닐라','딸기':'딸기','바나나':'바나나','멜론':'멜론','커피':'커피','곡물':'곡물','검은콩':'검은콩','아몬드':'아몬드','밀크티':'밀크티','카라멜':'카라멜','미숫가루':'미숫가루','고구마':'고구마','모카':'모카','복숭아':'복숭아','쌀밥':'쌀밥','구수한':'구수한맛','고소한':'고소한맛','카카오':'카카오','쿠키':'쿠키앤크림'};
+    for (const [key, value] of Object.entries(flavors)) {
+        if (title.includes(key)) return value;
+    }
+    return '오리지널';
+}
+
+// 단백질 종류 추출
+function extractProteinType(proteinInfo) {
+    if (!proteinInfo) return '혼합';
+    const types = [];
+    if (proteinInfo.includes('유청') || proteinInfo.includes('우유단백')) types.push('유청단백질');
+    if (proteinInfo.includes('대두') || proteinInfo.includes('두유')) types.push('대두단백질');
+    if (proteinInfo.includes('완두')) types.push('완두콩단백질');
+    if (proteinInfo.includes('쌀단백') || proteinInfo.includes('현미단백')) types.push('쌀단백질');
+    return types.length > 0 ? types.join(', ') : '혼합';
+}
+
+// 제품 특성 추출
+function extractFeatures(product) {
+    const features = [];
+    if (product['당류(g)'] === 0) features.push('무설탕');
+    else if (product['당류(g)'] < 3) features.push('저당');
+    if (product['에너지(kcal)'] < 120) features.push('저칼로리');
+    if (product['단백질(g)'] >= 20) features.push('고단백');
+    if (product['단백질(g)'] >= 30) features.push('초고단백');
+    if (product['지방(g)'] < 2) features.push('저지방');
+    if (product.protein && product.protein.includes('대두') && !product.protein.includes('유청') && !product.protein.includes('우유')) {
+        features.push('비건');
+    }
+    if (product.protein && !product.protein.includes('유청') && !product.protein.includes('우유') && !product.protein.includes('분유')) {
+        features.push('락토프리');
+    }
+    if (product['류신(mg)'] === 'o' && product['발린(mg)'] === 'o' && product['이소류신(mg)'] === 'o') {
+        features.push('BCAA함유');
+    }
+    return features.length > 0 ? features.join(', ') : '일반';
+}
+
+// 가격 추정
+function estimatePrice(protein, volume, calories) {
+    const basePrice = 1500;
+    const proteinFactor = (protein || 10) * 70;
+    const volumeFactor = (volume || 200) * 4;
+    return Math.round((basePrice + proteinFactor + volumeFactor) / 100) * 100;
+}
+
+// 데이터 임포트
+async function importData() {
+    const statusDiv = document.getElementById('status');
+    
+    try {
+        const response = await fetch('data/products.json');
+        const products = await response.json();
+        
+        statusDiv.innerHTML = `<h2>총 ${products.length}개 제품 임포트 시작</h2>`;
+        
+        let successCount = 0;
+        let skipCount = 0;
+        let errorCount = 0;
+        
+        for (let i = 0; i < products.length; i++) {
+            const product = products[i];
+            
+            if (!product.title) {
+                skipCount++;
+                continue;
+            }
+            
+            try {
+                const productData = {
+                    name: product.title,
+                    brand: extractBrand(product.title),
+                    protein: product['단백질(g)'] || 0,
+                    sugar: product['당류(g)'] || 0,
+                    artificial_sweetener: extractSweetener(product.sugar),
+                    calories: product['에너지(kcal)'] || 0,
+                    volume: product['총 용량'] || 0,
+                    fat: product['지방(g)'] || 0,
+                    carbs: product['탄수화물(g)'] || 0,
+                    price: estimatePrice(product['단백질(g)'], product['총 용량'], product['에너지(kcal)']),
+                    flavor: extractFlavor(product.title),
+                    protein_type: extractProteinType(product.protein),
+                    features: extractFeatures(product)
+                };
+                
+                const result = await fetch('tables/protein_drinks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(productData)
+                });
+                
+                if (result.ok) {
+                    successCount++;
+                    if (successCount % 10 === 0) {
+                        statusDiv.innerHTML += `<p class="success">✓ ${successCount}개 제품 추가 완료...</p>`;
+                    }
+                } else {
+                    throw new Error('API 오류');
+                }
+            } catch (error) {
+                errorCount++;
+                statusDiv.innerHTML += `<p class="error">✗ ${product.title} 실패</p>`;
+            }
+        }
+        
+        statusDiv.innerHTML += `
+            <h2 class="success">✅ 임포트 완료!</h2>
+            <div class="stats">
+                <p><strong>성공:</strong> ${successCount}개</p>
+                <p><strong>스킵:</strong> ${skipCount}개 (제품명 없음)</p>
+                <p><strong>실패:</strong> ${errorCount}개</p>
+                <p><strong>총:</strong> ${products.length}개</p>
+            </div>
+            <a href="index.html" class="btn">🎉 메인 페이지로 이동</a>
+        `;
+    } catch (error) {
+        statusDiv.innerHTML = `<p class="error">오류 발생: ${error.message}</p>`;
+    }
+}
+
+window.onload = importData;
+    </script>
+</body>
+</html>
